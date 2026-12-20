@@ -45,8 +45,18 @@ function escolherVozBrasileira() {
     null
   );
 }
+let avisouVoz = false;
+function temVozBrasileira() {
+  const lista = vozes.length ? vozes : (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  return lista.some((v) => (v.lang || "").toLowerCase().replace("_", "-") === "pt-br");
+}
 function falar(texto) {
   if (!chkVoz.checked || !window.speechSynthesis || !texto) return;
+  // Avisa uma vez se o aparelho so tem voz de Portugal
+  if (!avisouVoz && !temVozBrasileira() && /iPad|iPhone|iPod/.test(navigator.userAgent)) {
+    avisouVoz = true;
+    mostrarAviso("Para voz do Brasil: Ajustes > Acessibilidade > Conteúdo Falado > Vozes > Português > Brasil (baixar Luciana).", 12000);
+  }
   speechSynthesis.cancel(); // nao enfileira, fala logo o mais recente
   const fala = new SpeechSynthesisUtterance(texto);
   fala.lang = "pt-BR";
