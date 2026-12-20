@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tradutor" />
+  <meta name="theme-color" content="#1f6feb" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Tradutor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+    <header class="topo">
+      <h1>Tradutor</h1>
+      <p id="dica" class="dica">Toque no botão para começar a ouvir</p>
+    </header>
+
+    <section class="telas" id="telas">
+      <div class="bemvindo" id="bemvindo">
+        <div class="emoji">🎧</div>
+        <p>Coloque o fone no ouvido e toque no botão verde.</p>
+        <p class="sub">A tradução vai aparecer aqui em letras grandes.</p>
+      </div>
+
+      <article class="cartao" id="cartao" hidden>
+        <p class="traducao" id="traducao"></p>
+        <p class="original" id="original"></p>
+      </article>
+    </section>
+
+    <section class="rodape">
+      <button id="botao" class="botao ouvir" aria-label="Começar a ouvir">
+        <span class="icone" id="icone">▶</span>
+        <span class="rotulo" id="rotulo">Ouvir</span>
+      </button>
+
+      <div class="opcoes">
+        <label class="opcao">
+          <input type="checkbox" id="chkVoz" checked />
+          <span>Falar no ouvido</span>
+        </label>
+        <label class="opcao">
+          <input type="checkbox" id="chkOriginal" />
+          <span>Mostrar inglês</span>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <div id="aviso" class="aviso" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
