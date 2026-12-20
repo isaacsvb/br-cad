@@ -34,6 +34,7 @@ app.post("/api/transcrever", upload.single("audio"), async (req, res) => {
     form.append("file", new Blob([req.file.buffer], { type: req.file.mimetype || "audio/webm" }), "bloco.webm");
     form.append("model", "whisper-1");
     form.append("response_format", "json");
+    form.append("language", "en"); // escuta ingles ao redor: mais rapido e preciso
 
     const tr = await fetch("https://api.openai.com/v1/audio/transcriptions", {
       method: "POST",

@@ -33,13 +33,26 @@ if (window.speechSynthesis) {
   carregarVozes();
   speechSynthesis.onvoiceschanged = carregarVozes;
 }
+function escolherVozBrasileira() {
+  const lista = vozes.length ? vozes : (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  const lang = (v) => (v.lang || "").toLowerCase().replace("_", "-");
+  // 1) Exatamente pt-BR  2) nomes de vozes brasileiras conhecidas  3) qualquer pt que NAO seja Portugal
+  return (
+    lista.find((v) => lang(v) === "pt-br") ||
+    lista.find((v) => /luciana|fernanda|brazil|brasil|google portugu[eê]s do brasil/i.test(v.name || "")) ||
+    lista.find((v) => lang(v).startsWith("pt") && !lang(v).startsWith("pt-pt")) ||
+    lista.find((v) => lang(v).startsWith("pt")) ||
+    null
+  );
+}
 function falar(texto) {
   if (!chkVoz.checked || !window.speechSynthesis || !texto) return;
+  speechSynthesis.cancel(); // nao enfileira, fala logo o mais recente
   const fala = new SpeechSynthesisUtterance(texto);
   fala.lang = "pt-BR";
-  const vozPt = vozes.find((v) => v.lang && v.lang.toLowerCase().startsWith("pt"));
-  if (vozPt) fala.voice = vozPt;
-  fala.rate = 1.0;
+  const voz = escolherVozBrasileira();
+  if (voz) fala.voice = voz;
+  fala.rate = 1.05;
   speechSynthesis.speak(fala);
 }
 
@@ -172,10 +185,10 @@ async function iniciarServidor() {
     return;
   }
   gravarProximoBloco();
-  // A cada 5s fecha um bloco e abre outro, dando tradução quase contínua.
+  // A cada 3s fecha um bloco e abre outro, dando tradução quase contínua.
   timerBloco = setInterval(() => {
     if (gravador && gravador.state === "recording") gravador.stop();
-  }, 5000);
+  }, 3000);
 }
 
 function gravarProximoBloco() {
